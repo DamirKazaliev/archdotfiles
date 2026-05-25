@@ -1,0 +1,74 @@
+configuration {
+    modi: "drun";
+    font: "JetBrains Mono 11";
+    show-icons: false;          /* Отключаем иконки для максимального быстродействия */
+    drun-display-format: "{name}";
+    display-drun: "🔍";
+    sidebar-mode: false;
+}
+
+@theme "/dev/null"
+
+* {
+    /* Переносим цвета твоей системы */
+    bg-color: rgba(15, 15, 15, 0.85);   /* Такой же фон, как у Waybar */
+    bg-entry: rgba(40, 40, 40, 0.5);    /* Цвет подложки ввода */
+    border-color: #7c7c7c;              /* Твой фирменный серый цвет рамок */
+    fg-color: #ffffff;                  /* Белый текст */
+    
+    background-color: transparent;
+    text-color: @fg-color;
+}
+
+window {
+    width: 25%;                         /* Аккуратное узкое окно по центру */
+    transparency: "real";
+    background-color: @bg-color;
+    border: 2px;
+    border-color: @border-color;
+    border-radius: 8px;                 /* Скругление под стиль панелей */
+    padding: 12px;
+}
+
+mainbox {
+    children: [ inputbar, listview ];
+}
+
+inputbar {
+    background-color: @bg-entry;
+    border: 1px;
+    border-color: @border-color;
+    border-radius: 6px;
+    padding: 8px 12px;
+    margin: 0px 0px 10px 0px;
+    children: [ prompt, entry ];
+}
+
+prompt {
+    text-color: @fg-color;
+    margin: 0px 8px 0px 0px;
+}
+
+entry {
+    placeholder: "Поиск...";
+    placeholder-color: #888888;
+    text-color: @fg-color;
+}
+
+listview {
+    lines: 6;                           /* Показывать ровно 6 программ в списке, чтобы окно не было огромным */
+    columns: 1;
+    fixed-height: true;
+    cycle: true;
+}
+
+element {
+    padding: 6px 10px;
+    border-radius: 4px;
+}
+
+/* Стиль для строки, которую ты выбрал стрелочками */
+element selected {
+    background-color: #7c7c7c;          /* Заливаем серым цветом при выборе */
+    text-color: #ffffff;
+}

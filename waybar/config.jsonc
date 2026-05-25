@@ -1,0 +1,76 @@
+{
+    "layer": "top",
+    "position": "top",
+    "height": 32,
+    "margin-top": 8,
+    "margin-left": 5,
+    "margin-right": 5,
+    "spacing": 0,
+
+    "modules-left": ["hyprland/workspaces"],
+    "modules-center": ["clock"],
+    // Добавили pulseaudio и кастомные кнопки питания
+    "modules-right": ["hyprland/language", "pulseaudio", "cpu", "memory", "group/power"],
+
+    "hyprland/workspaces": {
+        "disable-scroll": true,
+        "all-outputs": true,
+        "format": "{name}",
+        "persistent-workspaces": { "1": [], "2": [], "3": [] }
+    },
+
+    "clock": {
+        "format": " {:%H:%M  |  %d.%m.%Y} "
+    },
+
+    "hyprland/language": {
+        "format": "⌨ {}"
+    },
+
+    // Настройка модуля громкости
+    "pulseaudio": {
+        "format": "🔊 {volume}%",
+        "format-muted": "🔇 Mute",
+        "on-click": "pavucontrol", // Откроет микшер при клике (если установлен)
+        "scroll-step": 5           /* Можно крутить колесиком мыши над островком для изменения громкости */
+    },
+
+    "cpu": { "format": "CPU: {usage}%", "interval": 2 },
+    "memory": { "format": "RAM: {percentage}%", "interval": 2 },
+
+    // Настройка кнопок управления питанием (Выход, Перезагрузка, Выключение)
+        "group/power": {
+        "orientation": "horizontal",
+        "drawer": {
+            "transition-duration": 500,
+            "children-class": "not-power",
+            "transition-left-to-right": false
+        },
+        "modules": [
+            "custom/power", // Главная кнопка, которая видна всегда
+            "custom/exit",  // Скрытые кнопки
+            "custom/reboot",
+            "custom/shutdown"
+        ]
+    },
+    "custom/power": {
+        "format": "⏻",
+        "tooltip": false
+    },
+    "custom/exit": {
+        "format": "   Выход",
+        "on-click": "hyprctl dispatch exit",
+        "tooltip": false
+    },
+    "custom/reboot": {
+        "format": "🔄 Рестарт",
+        "on-click": "systemctl reboot",
+        "tooltip": false
+    },
+    "custom/shutdown": {
+        "format": "🛑 Выкл",
+        "on-click": "systemctl poweroff",
+        "tooltip": false
+    }
+
+}

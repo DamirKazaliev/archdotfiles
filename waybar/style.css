@@ -1,0 +1,66 @@
+* {
+    font-family: "JetBrains Mono", sans-serif;
+    font-weight: bold;
+    font-size: 13px;
+    border: none;
+    border-radius: 0;
+}
+
+window#waybar {
+    background-color: transparent;
+}
+
+#workspaces,
+#clock,
+.modules-right {
+    background-color: rgba(15, 15, 15, 0.85); 
+    border: 2px solid #7c7c7c;                
+    border-radius: 15px;                       
+    padding: 2px 10px;
+}
+
+#workspaces {
+    padding: 2px 4px;
+}
+
+#workspaces button {
+    padding: 0px 8px;
+    border-radius: 12px;
+    color: #888888;
+    background-color: transparent;
+}
+
+#workspaces button.active {
+    color: #ffffff;
+    background-color: #7c7c7c; 
+    border-radius: 12px;
+}
+
+#clock {
+    font-size: 14px;
+    color: #ffffff;
+}
+
+/* Все элементы внутри правого островка теперь чисто белые */
+#language, #pulseaudio, #cpu, #memory, #custom-exit, #custom-reboot, #custom-shutdown {
+    padding: 0px 8px;
+    color: #ffffff; /* Жёстко задаем белый цвет для всего */
+}
+
+#language {
+    color: #ffffff;
+    min-width: 40px;
+}
+
+/* Стилизуем кнопки питания, чтобы они выделялись при наведении мыши */
+#custom-exit, #custom-reboot, #custom-shutdown {
+    background-color: rgba(255, 255, 255, 0.1); /* Легкая белая подложка для кнопок */
+    margin: 4px 2px;
+    border-radius: 12px;
+    transition: background-color 0.2s;
+}
+
+/* Эффект при наведении курсора на кнопки управления системой */
+#custom-exit:hover { background-color: rgba(235, 94, 85, 0.4); }     /* Краснеет при наведении */
+#custom-reboot:hover { background-color: rgba(244, 211, 94, 0.4); }   /* Желтеет при наведении */
+#custom-shutdown:hover { background-color: rgba(74, 189, 172, 0.4); } /* Зеленеет при наведении */
